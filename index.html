@@ -198,7 +198,7 @@
     document.getElementById('kicker').textContent='Convite de um amigo';
     document.getElementById('titulo').innerHTML='Baixe o app e <em>crie sua conta</em>';
     document.getElementById('lead').textContent='Cadastre-se e ganhe 20% de desconto na sua 1ª recarga com o cupom NEO20.';
-    var ua=navigator.userAgent||'',ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),and=/android/i.test(ua);
+    var ua=navigator.userAgent||'',and=/android/i.test(ua),ios=!and&&(/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1));
     var box=document.querySelector('.stores');
     if(ios)document.getElementById('st-ios').classList.add('alvo');
     else if(and)document.getElementById('st-play').classList.add('alvo');
