@@ -63,6 +63,21 @@
   .btn-wa svg,.btn-native svg{width:22px;height:22px;flex:none}
   .btn-native[hidden]{display:none}
 
+
+  /* ---------- modo convite (?convite=1): quem recebe o link de um amigo ---------- */
+  .hero .wrap{display:flex;flex-direction:column}
+  .hero .wrap>img.logo{align-self:flex-start}
+  .convite .share{display:none}
+  .convite .wrap>.logo{order:0} .convite .kicker{order:1} .convite h1{order:2} .convite .lead{order:3}
+  .convite .stores{order:4} .convite .coupon{order:5} .convite .steps{order:6}
+  .convite .stores{grid-template-columns:1fr;margin-top:22px}
+  .convite .store{min-height:50px}
+  .convite .store.alvo{order:-1;min-height:68px;background:var(--cyan);box-shadow:0 10px 30px rgba(0,180,230,.35)}
+  .convite .store.alvo b{font-size:20px}
+  .convite .store:not(.alvo){background:rgba(255,255,255,.1);color:#fff}
+  .convite .is-desktop .store{background:var(--cyan);color:var(--ink)}
+  .convite .coupon{margin-top:26px}
+
   /* ---------- pontos ---------- */
   main.wrap{padding-top:30px;padding-bottom:12px}
   .head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -83,7 +98,6 @@
   .chip{font-size:13px;font-weight:700;color:#fff;border-radius:999px;padding:4px 11px;white-space:nowrap}
   .chip.dc{background:var(--cyan-700)} .chip.ac{background:var(--green-700)}
   .row{display:grid;gap:10px;margin-top:12px}
-  .app{font-size:12.5px;color:var(--slate-600)} .app b{font-weight:700;color:var(--slate-700)}
   .go{display:flex;justify-content:center;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:15px;color:var(--ink);
     background:var(--cyan);border-radius:999px;padding:10px 18px;min-height:44px}
   .go svg{width:16px;height:16px}
@@ -112,9 +126,9 @@
           Outras opções de compartilhar</button>
       </div>
     </div>
-    <p class="kicker">Novo na NeoCharge?</p>
-    <h1>Sua 1ª recarga com <em>20% de desconto</em></h1>
-    <p class="lead">Escolha um ponto da rede, recarregue e use o cupom no app.</p>
+    <p class="kicker" id="kicker">Novo na NeoCharge?</p>
+    <h1 id="titulo">Sua 1ª recarga com <em>20% de desconto</em></h1>
+    <p class="lead" id="lead">Escolha um ponto da rede, recarregue e use o cupom no app.</p>
     <div class="coupon">
       <span class="code" aria-label="Cupom N E O 2 0">NEO20</span>
       <span class="rule">Só para novos clientes. Válido até 31/01/2027.</span>
@@ -125,10 +139,10 @@
       <li>Na hora de recarregar, selecione o cupom NEO20</li>
     </ol>
     <div class="stores">
-      <a class="store" href="https://play.google.com/store/apps/details?id=br.com.voltbras.neocharge">
+      <a class="store" id="st-play" href="https://play.google.com/store/apps/details?id=br.com.voltbras.neocharge">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.6c-.34.36-.55.9-.55 1.6v15.6c0 .7.21 1.24.55 1.6l.1.08L13 12v-.24L3.7 2.52l-.1.08z"/><path d="M16.1 14.9l-3.1-3.1v-.24l3.1-3.12 3.53 2.02c1.01.58 1.01 1.52 0 2.1l-3.53 2.02V14.9z" opacity=".75"/><path d="M13 12.24L3.7 21.5c.35.36.94.4 1.6.03l10.8-6.16L13 12.24z"/><path d="M13 11.76L16.1 9.1 5.3 2.94c-.66-.37-1.25-.32-1.6.04L13 11.76z" opacity=".55"/></svg>
         <span><small>Baixar no</small><b>Google Play</b></span></a>
-      <a class="store" href="https://apps.apple.com/br/app/neocharge-eletropostos/id1638149000">
+      <a class="store" id="st-ios" href="https://apps.apple.com/br/app/neocharge-eletropostos/id1638149000">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.468 2.223-1.222 3.03-.82.877-2.166 1.554-3.278 1.463-.14-1.107.42-2.27 1.192-3.036.86-.87 2.328-1.51 3.308-1.457zM20.62 17.09c-.518 1.196-.766 1.732-1.43 2.79-.928 1.478-2.238 3.32-3.86 3.334-1.443.014-1.814-.94-3.77-.928-1.955.012-2.365.943-3.81.928-1.622-.016-2.86-1.677-3.79-3.153-2.594-4.106-2.867-8.923-1.266-11.487.999-1.66 2.646-2.83 4.426-2.856 1.484-.024 2.885 1.005 3.79 1.005.905 0 2.606-1.243 4.393-1.06.748.03 2.847.302 4.196 2.28-.108.068-2.505 1.462-2.478 4.365.03 3.47 3.045 4.62 3.078 4.632z"/></svg>
         <span><small>Baixar na</small><b>App Store</b></span></a>
     </div>
@@ -164,19 +178,32 @@
   // Pontos da rede (fonte: gen_rede20.py, endereços e coordenadas conferidos em 03/11/2026;
   // Rod Vergueiro com DC 60 kW desde 15/10/2026). Condomínio residencial nunca entra aqui.
   var PONTOS=[
-    {nome:"NeoCharge Vila Mariana",cidade:"São Paulo · Vila Mariana",end:"Rua Morgado de Mateus, 516",app:"NeoCharge 04 · NeoCharge 11",ch:[[1,"DC",30],[1,"AC",7]],ll:[-23.5862794,-46.6451592]},
-    {nome:"Estacionamento Rod Vergueiro",cidade:"São Paulo · Paraíso",end:"Rua Vergueiro, 2253",dica:"Colado no metrô Ana Rosa",app:"ROD Vergueiro",ch:[[1,"DC",60],[1,"AC",7]],ll:[-23.5816196,-46.6380797]},
-    {nome:"BTC Condomínio Empresarial",cidade:"São Paulo · Ipiranga",end:"Rua Santa Cruz, 2105",dica:"Em frente ao mercado Dia",app:"BTC 01 · 02 · 03 · 04",ch:[[1,"DC",30],[3,"AC",7]],ll:[-23.6020721,-46.6185322]},
-    {nome:"Estacionamento Rod Sansão",cidade:"São Paulo · Brooklin",end:"Rua Sansão Alves dos Santos, 373",app:"ROD Sansão",ch:[[2,"AC",7]],ll:[-23.6045339,-46.6945616]},
-    {nome:"Kastro Park · Edifício Evidence",cidade:"São Paulo · Brooklin",end:"Rua Jaceru, 384",app:"Kastro Park 01 · 02",ch:[[2,"AC",7]],ll:[-23.6209094,-46.6935425]},
-    {nome:"CORD Fisioterapia",cidade:"Santo André · Centro",end:"Av. Dom Pedro II, 1240",app:"CORD Fisioterapia",ch:[[1,"AC",7]],ll:[-23.6453617,-46.5379963]},
-    {nome:"Stop Parking",cidade:"São José dos Campos",end:"Rua Antônio Saes, 449",app:"Stop Parking",ch:[[1,"DC",60],[1,"AC",7]],ll:[-23.1886092,-45.8823481]}
+    {nome:"NeoCharge Vila Mariana",cidade:"São Paulo · Vila Mariana",end:"Rua Morgado de Mateus, 516",ch:[[1,"DC",30],[1,"AC",7]],ll:[-23.5862794,-46.6451592]},
+    {nome:"Estacionamento Rod Vergueiro",cidade:"São Paulo · Paraíso",end:"Rua Vergueiro, 2253",dica:"Colado no metrô Ana Rosa",ch:[[1,"DC",60],[1,"AC",7]],ll:[-23.5816196,-46.6380797]},
+    {nome:"BTC Condomínio Empresarial",cidade:"São Paulo · Ipiranga",end:"Rua Santa Cruz, 2105",dica:"Em frente ao mercado Dia",ch:[[1,"DC",30],[3,"AC",7]],ll:[-23.6020721,-46.6185322]},
+    {nome:"Estacionamento Rod Sansão",cidade:"São Paulo · Brooklin",end:"Rua Sansão Alves dos Santos, 373",ch:[[2,"AC",7]],ll:[-23.6045339,-46.6945616]},
+    {nome:"Kastro Park · Edifício Evidence",cidade:"São Paulo · Brooklin",end:"Rua Jaceru, 384",ch:[[2,"AC",7]],ll:[-23.6209094,-46.6935425]},
+    {nome:"CORD Fisioterapia",cidade:"Santo André · Centro",end:"Av. Dom Pedro II, 1240",ch:[[1,"AC",7]],ll:[-23.6453617,-46.5379963]},
+    {nome:"Stop Parking",cidade:"São José dos Campos",end:"Rua Antônio Saes, 449",ch:[[1,"DC",60],[1,"AC",7]],ll:[-23.1886092,-45.8823481]}
   ];
 
-  // Compartilhar (indicar a um amigo): link da própria LP, sem hash/consulta
-  var url=location.origin+location.pathname;
-  var txt='Tem carro elétrico? Quem é novo na NeoCharge ganha 20% na 1ª recarga com o cupom NEO20 (até 31/01/2027). Veja onde recarregar:';
+  // Compartilhar (indicar a um amigo): o link leva à versão "convite" da mesma página
+  var url=location.origin+location.pathname+'?convite=1';
+  var txt='Tem carro elétrico? Baixe o app NeoCharge Eletropostos, crie sua conta e ganhe 20% na 1ª recarga com o cupom NEO20 (só para novos, até 31/01/2027):';
   document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(txt+' '+url);
+
+  // Modo convite: abre pedindo para baixar o app; o botão do aparelho vem primeiro
+  if(/[?&]convite=1(&|$)/.test(location.search)){
+    var root=document.documentElement;root.classList.add('convite');
+    document.getElementById('kicker').textContent='Convite de um amigo';
+    document.getElementById('titulo').innerHTML='Baixe o app e <em>crie sua conta</em>';
+    document.getElementById('lead').textContent='Cadastre-se e ganhe 20% de desconto na sua 1ª recarga com o cupom NEO20.';
+    var ua=navigator.userAgent||'',ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),and=/android/i.test(ua);
+    var box=document.querySelector('.stores');
+    if(ios)document.getElementById('st-ios').classList.add('alvo');
+    else if(and)document.getElementById('st-play').classList.add('alvo');
+    else box.classList.add('is-desktop');
+  }
   var nat=document.getElementById('native');
   if(navigator.share){
     nat.hidden=false;
@@ -194,7 +221,7 @@
       return '<li class="pt"><div class="city">'+esc(p.cidade)+(p._d!=null?'<span class="dist">'+fmt(p._d)+'</span>':'')+'</div>'+
         '<h3>'+esc(p.nome)+'</h3><address>'+esc(p.end)+'</address>'+(p.dica?'<div class="hint">'+esc(p.dica)+'</div>':'')+
         '<div class="chips">'+chips+'</div>'+
-        '<div class="row"><span class="app">No app: <b>'+esc(p.app)+'</b></span>'+
+        '<div class="row">'+
         '<a class="go" href="'+maps+'" target="_blank" rel="noopener">Como chegar '+ARROW+'</a></div></li>';
     }).join('');
   }
