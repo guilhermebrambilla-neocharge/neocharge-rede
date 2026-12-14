@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Pontos NeoCharge com cupom NEO20</title>
+<meta name="description" content="20% de desconto na 1ª recarga para novos clientes. Veja onde recarregar na rede NeoCharge e como chegar." />
+<meta name="theme-color" content="#12151E" />
+<style>
+  @font-face{font-family:Outfit;font-weight:100 900;src:url(fonts/Outfit-variable.woff2) format('woff2');font-display:swap}
+
+  :root{
+    --cyan:#00B4E6; --cyan-500:#0098C4; --cyan-700:#0077A0; --cyan-50:#E3F6FC;
+    --ink:#12151E; --ink-800:#1A2030;
+    --slate-700:#2D3748; --slate-600:#4A5568; --slate-400:#94A3B8; --slate-200:#D1DCE8; --slate-100:#EAF1F8; --slate-50:#F7F9FC;
+    --green:#2ECC71; --green-700:#157A42;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:Outfit,system-ui,sans-serif;background:var(--slate-50);color:var(--slate-700);line-height:1.5;
+    padding-bottom:env(safe-area-inset-bottom)}
+  a{color:inherit}
+  :focus-visible{outline:3px solid rgba(0,180,230,.55);outline-offset:2px;border-radius:8px}
+  .wrap{max-width:560px;margin:0 auto;padding:0 20px}
+
+  /* ---------- hero ---------- */
+  .hero{background:radial-gradient(520px 360px at 100% 0%,rgba(0,180,230,.38),transparent 70%),var(--ink);color:#fff;
+    padding:calc(22px + env(safe-area-inset-top)) 0 34px}
+  .hero img.logo{height:26px;display:block}
+  .kicker{margin-top:28px;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+  h1{font-weight:800;font-size:clamp(32px,9vw,42px);line-height:1.06;letter-spacing:0;margin-top:8px;text-wrap:balance}
+  h1 em{font-style:normal;color:var(--cyan)}
+  .lead{margin-top:12px;font-size:17px;color:#CBD5E0;max-width:34ch}
+  .coupon{margin-top:22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .code{font-weight:900;font-size:26px;letter-spacing:.12em;color:var(--ink);background:var(--cyan-50);
+    border:2px dashed var(--cyan);border-radius:12px;padding:6px 16px}
+  .rule{font-size:14px;color:#CBD5E0;max-width:24ch;line-height:1.35}
+
+  .steps{list-style:none;margin-top:26px;display:grid;gap:10px;counter-reset:s}
+  .steps li{counter-increment:s;display:flex;gap:12px;align-items:center;font-size:16px;font-weight:500}
+  .steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:rgba(0,180,230,.18);
+    color:var(--cyan);font-weight:800;font-size:14px;display:grid;place-items:center}
+
+  .stores{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .store{display:flex;align-items:center;gap:10px;text-decoration:none;background:var(--cyan);color:var(--ink);
+    border-radius:14px;padding:12px 14px;min-height:54px}
+  .store:nth-child(2){background:#fff}
+  .store svg{width:24px;height:24px;flex:none}
+  .store small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.7;line-height:1.1}
+  .store b{font-weight:800;font-size:16px;line-height:1.15}
+
+
+  /* ---------- indicar a um amigo ---------- */
+  .share{margin-top:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:14px}
+  .share p{font-weight:700;font-size:15px;line-height:1.3;color:#fff}
+  .share p span{display:block;font-weight:500;font-size:13.5px;color:#CBD5E0;margin-top:2px}
+  .share .btns{display:grid;gap:8px;margin-top:12px}
+  .btn-wa,.btn-native{display:flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-weight:800;font-size:16px;
+    border:0;border-radius:12px;min-height:48px;padding:10px 16px;text-decoration:none;cursor:pointer}
+  .btn-wa{background:#25D366;color:#0B2E1A}
+  .btn-native{background:#fff;color:var(--ink)}
+  .btn-wa svg,.btn-native svg{width:22px;height:22px;flex:none}
+  .btn-native[hidden]{display:none}
+
+  /* ---------- pontos ---------- */
+  main.wrap{padding-top:30px;padding-bottom:12px}
+  .head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  h2{font-weight:800;font-size:26px;line-height:1.1;letter-spacing:0;color:var(--ink)}
+  .sub{font-size:15px;color:var(--slate-600);margin-top:4px}
+  .near{font:inherit;font-weight:700;font-size:14px;color:var(--cyan-700);background:var(--cyan-50);border:0;border-radius:999px;
+    padding:9px 16px;cursor:pointer;min-height:40px}
+  .near[disabled]{opacity:.6;cursor:default}
+  .msg{font-size:13px;color:var(--slate-600);margin-top:8px;min-height:1em}
+
+  .list{list-style:none;margin-top:16px;display:grid;gap:12px}
+  .pt{background:#fff;border:1px solid var(--slate-200);border-radius:var(--radius);padding:16px 16px 14px}
+  .pt .city{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan-700)}
+  .pt h3{font-weight:800;font-size:19px;line-height:1.2;color:var(--ink);margin-top:2px}
+  .pt address{font-style:normal;font-size:15px;color:var(--slate-600);margin-top:4px}
+  .pt .hint{font-size:13px;color:var(--slate-600);margin-top:2px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .chip{font-size:13px;font-weight:700;color:#fff;border-radius:999px;padding:4px 11px;white-space:nowrap}
+  .chip.dc{background:var(--cyan-700)} .chip.ac{background:var(--green-700)}
+  .row{display:grid;gap:10px;margin-top:12px}
+  .app{font-size:12.5px;color:var(--slate-600)} .app b{font-weight:700;color:var(--slate-700)}
+  .go{display:flex;justify-content:center;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:15px;color:var(--ink);
+    background:var(--cyan);border-radius:999px;padding:10px 18px;min-height:44px}
+  .go svg{width:16px;height:16px}
+  .dist{font-weight:800;font-size:13px;color:var(--cyan-700);margin-left:8px}
+
+  .more{margin-top:22px;background:#fff;border:1px solid var(--slate-200);border-radius:var(--radius);padding:16px;font-size:15px}
+  .more b{color:var(--ink)}
+  .more a{color:var(--cyan-700);font-weight:700}
+  footer{padding:26px 0 34px;font-size:12.5px;color:var(--slate-600)}
+  footer p+p{margin-top:6px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="img/logo-branco.png" alt="NeoCharge" />
+    <div class="share" id="share">
+      <p>Já usa a NeoCharge? Indique a rede.<span>Quem tem carro elétrico e é novo ganha 20% na 1ª recarga.</span></p>
+      <div class="btns">
+        <a class="btn-wa" id="wa" href="https://wa.me/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.5A9.9 9.9 0 1 0 12.04 2zm0 1.8a8.1 8.1 0 1 1-4.2 15l-.3-.18-3.1.89.9-3-.2-.32A8.1 8.1 0 0 1 12.04 3.8zm-3.1 4.1c-.2 0-.5.07-.75.35-.25.28-.97.95-.97 2.3s1 2.66 1.13 2.84c.14.18 1.95 3.1 4.8 4.22 2.37.93 2.85.75 3.37.7.52-.05 1.66-.68 1.9-1.33.23-.65.23-1.2.16-1.33-.07-.12-.25-.2-.53-.33-.28-.14-1.65-.82-1.9-.9-.26-.1-.45-.14-.64.14-.18.28-.72.9-.88 1.1-.16.18-.33.2-.6.07-.28-.14-1.18-.44-2.25-1.4-.83-.74-1.4-1.65-1.56-1.93-.16-.28-.02-.43.12-.57.13-.12.28-.33.42-.5.14-.16.18-.28.28-.47.1-.18.05-.35-.02-.5-.07-.14-.62-1.5-.85-2.05-.22-.54-.45-.47-.62-.48h-.53z"/></svg>
+          Compartilhar no WhatsApp</a>
+        <button class="btn-native" id="native" type="button" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>
+          Outras opções de compartilhar</button>
+      </div>
+    </div>
+    <p class="kicker">Novo na NeoCharge?</p>
+    <h1>Sua 1ª recarga com <em>20% de desconto</em></h1>
+    <p class="lead">Escolha um ponto da rede, recarregue e use o cupom no app.</p>
+    <div class="coupon">
+      <span class="code" aria-label="Cupom N E O 2 0">NEO20</span>
+      <span class="rule">Só para novos clientes. Válido até 31/01/2027.</span>
+    </div>
+    <ol class="steps">
+      <li>Baixe o app NeoCharge Eletropostos</li>
+      <li>Crie sua conta</li>
+      <li>Na hora de recarregar, selecione o cupom NEO20</li>
+    </ol>
+    <div class="stores">
+      <a class="store" href="https://play.google.com/store/apps/details?id=br.com.voltbras.neocharge">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.6c-.34.36-.55.9-.55 1.6v15.6c0 .7.21 1.24.55 1.6l.1.08L13 12v-.24L3.7 2.52l-.1.08z"/><path d="M16.1 14.9l-3.1-3.1v-.24l3.1-3.12 3.53 2.02c1.01.58 1.01 1.52 0 2.1l-3.53 2.02V14.9z" opacity=".75"/><path d="M13 12.24L3.7 21.5c.35.36.94.4 1.6.03l10.8-6.16L13 12.24z"/><path d="M13 11.76L16.1 9.1 5.3 2.94c-.66-.37-1.25-.32-1.6.04L13 11.76z" opacity=".55"/></svg>
+        <span><small>Baixar no</small><b>Google Play</b></span></a>
+      <a class="store" href="https://apps.apple.com/br/app/neocharge-eletropostos/id1638149000">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.468 2.223-1.222 3.03-.82.877-2.166 1.554-3.278 1.463-.14-1.107.42-2.27 1.192-3.036.86-.87 2.328-1.51 3.308-1.457zM20.62 17.09c-.518 1.196-.766 1.732-1.43 2.79-.928 1.478-2.238 3.32-3.86 3.334-1.443.014-1.814-.94-3.77-.928-1.955.012-2.365.943-3.81.928-1.622-.016-2.86-1.677-3.79-3.153-2.594-4.106-2.867-8.923-1.266-11.487.999-1.66 2.646-2.83 4.426-2.856 1.484-.024 2.885 1.005 3.79 1.005.905 0 2.606-1.243 4.393-1.06.748.03 2.847.302 4.196 2.28-.108.068-2.505 1.462-2.478 4.365.03 3.47 3.045 4.62 3.078 4.632z"/></svg>
+        <span><small>Baixar na</small><b>App Store</b></span></a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="head">
+    <div>
+      <h2>Onde recarregar</h2>
+      <p class="sub">Pontos da rede NeoCharge com o cupom.</p>
+    </div>
+    <button class="near" id="near" type="button">Ver o mais perto de mim</button>
+  </div>
+  <p class="msg" id="msg" role="status"></p>
+  <ul class="list" id="list"></ul>
+
+  <div class="more">
+    <b>Tem um comércio, estacionamento ou condomínio?</b><br />
+    Conheça os <a href="https://www.neocharge.com.br/eletropostos">eletropostos para comércio</a>
+    e para <a href="https://www.neocharge.com.br/eletroposto-condominio">condomínios</a>.
+  </div>
+</main>
+
+<footer class="wrap">
+  <p>Preço e disponibilidade de cada carregador aparecem em tempo real no app.</p>
+  <p>Cupom NEO20: 20% de desconto na 1ª recarga, só para novos clientes, válido até 31/01/2027. Selecione o cupom no app antes de iniciar a recarga.</p>
+  <p>© NeoCharge Eletropostos</p>
+</footer>
+
+<script>
+(function(){
+  // Pontos da rede (fonte: gen_rede20.py, endereços e coordenadas conferidos em 03/11/2026;
+  // Rod Vergueiro com DC 60 kW desde 15/10/2026). Condomínio residencial nunca entra aqui.
+  var PONTOS=[
+    {nome:"NeoCharge Vila Mariana",cidade:"São Paulo · Vila Mariana",end:"Rua Morgado de Mateus, 516",app:"NeoCharge 04 · NeoCharge 11",ch:[[1,"DC",30],[1,"AC",7]],ll:[-23.5862794,-46.6451592]},
+    {nome:"Estacionamento Rod Vergueiro",cidade:"São Paulo · Paraíso",end:"Rua Vergueiro, 2253",dica:"Colado no metrô Ana Rosa",app:"ROD Vergueiro",ch:[[1,"DC",60],[1,"AC",7]],ll:[-23.5816196,-46.6380797]},
+    {nome:"BTC Condomínio Empresarial",cidade:"São Paulo · Ipiranga",end:"Rua Santa Cruz, 2105",dica:"Em frente ao mercado Dia",app:"BTC 01 · 02 · 03 · 04",ch:[[1,"DC",30],[3,"AC",7]],ll:[-23.6020721,-46.6185322]},
+    {nome:"Estacionamento Rod Sansão",cidade:"São Paulo · Brooklin",end:"Rua Sansão Alves dos Santos, 373",app:"ROD Sansão",ch:[[2,"AC",7]],ll:[-23.6045339,-46.6945616]},
+    {nome:"Kastro Park · Edifício Evidence",cidade:"São Paulo · Brooklin",end:"Rua Jaceru, 384",app:"Kastro Park 01 · 02",ch:[[2,"AC",7]],ll:[-23.6209094,-46.6935425]},
+    {nome:"CORD Fisioterapia",cidade:"Santo André · Centro",end:"Av. Dom Pedro II, 1240",app:"CORD Fisioterapia",ch:[[1,"AC",7]],ll:[-23.6453617,-46.5379963]},
+    {nome:"Stop Parking",cidade:"São José dos Campos",end:"Rua Antônio Saes, 449",app:"Stop Parking",ch:[[1,"DC",60],[1,"AC",7]],ll:[-23.1886092,-45.8823481]}
+  ];
+
+  // Compartilhar (indicar a um amigo): link da própria LP, sem hash/consulta
+  var url=location.origin+location.pathname;
+  var txt='Tem carro elétrico? Quem é novo na NeoCharge ganha 20% na 1ª recarga com o cupom NEO20 (até 31/01/2027). Veja onde recarregar:';
+  document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(txt+' '+url);
+  var nat=document.getElementById('native');
+  if(navigator.share){
+    nat.hidden=false;
+    nat.addEventListener('click',function(){navigator.share({title:'NeoCharge · cupom NEO20',text:txt,url:url}).catch(function(){})});
+  }
+  var list=document.getElementById('list'),msg=document.getElementById('msg'),btn=document.getElementById('near');
+  var ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="#12151E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function km(a,b){var r=Math.PI/180,h=Math.pow(Math.sin((b[0]-a[0])*r/2),2)+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.pow(Math.sin((b[1]-a[1])*r/2),2);return 12742*Math.asin(Math.sqrt(h))}
+  function fmt(d){return d<1?(Math.round(d*10)*100)+' m':d<10?d.toFixed(1).replace('.',',')+' km':Math.round(d)+' km'}
+  function render(items){
+    list.innerHTML=items.map(function(p){
+      var chips=p.ch.map(function(c){return '<span class="chip '+c[1].toLowerCase()+'">'+(c[0]>1?c[0]+'× ':'')+c[1]+' '+c[2]+' kW</span>'}).join('');
+      var maps='https://www.google.com/maps/dir/?api=1&destination='+p.ll[0]+','+p.ll[1];
+      return '<li class="pt"><div class="city">'+esc(p.cidade)+(p._d!=null?'<span class="dist">'+fmt(p._d)+'</span>':'')+'</div>'+
+        '<h3>'+esc(p.nome)+'</h3><address>'+esc(p.end)+'</address>'+(p.dica?'<div class="hint">'+esc(p.dica)+'</div>':'')+
+        '<div class="chips">'+chips+'</div>'+
+        '<div class="row"><span class="app">No app: <b>'+esc(p.app)+'</b></span>'+
+        '<a class="go" href="'+maps+'" target="_blank" rel="noopener">Como chegar '+ARROW+'</a></div></li>';
+    }).join('');
+  }
+  render(PONTOS);
+  btn.addEventListener('click',function(){
+    if(!navigator.geolocation){msg.textContent='Seu navegador não permite achar sua localização.';return}
+    btn.disabled=true;msg.textContent='Buscando sua localização…';
+    navigator.geolocation.getCurrentPosition(function(pos){
+      var me=[pos.coords.latitude,pos.coords.longitude];
+      var s=PONTOS.map(function(p){var q=Object.assign({},p);q._d=km(me,p.ll);return q}).sort(function(a,b){return a._d-b._d});
+      render(s);msg.textContent='Ordenados do mais perto para o mais longe. Sua localização não sai do seu aparelho.';btn.disabled=false;btn.textContent='Atualizar';
+    },function(){
+      msg.textContent='Não conseguimos sua localização. Libere o acesso no navegador e tente de novo.';btn.disabled=false;
+    },{timeout:10000,maximumAge:60000});
+  });
+})();
+</script>
+</body>
+</html>
